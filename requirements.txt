@@ -1,8 +1,7 @@
-openpyxl~=3.0
-pandas~=1.0
-pluggy~=1.0
-pytest~=6.0
-python-dateutil~=2.0
+openpyxl
+pandas
+pluggy
+pytest
+python-dateutil
 exceptiongroup
 tzdata
-

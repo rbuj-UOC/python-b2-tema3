@@ -7,14 +7,14 @@ diagrama UML de las clases a implementar se encuentra en 'images/UML_ej3a1.png'
 
 Las clases y métodos a implementar son los siguientes:
 
-- Una clase abstracta Product que define la estructura básica de un producto, incluyendo su nombre, precio, y un método
+Una clase abstracta Product que define la estructura básica de un producto, incluyendo su nombre, precio, y un método
 abstracto describe_product() para obtener una descripción del producto.
-- Clases concretas Book, Electronic, y Clothing que heredan de Product y sobrescriben el método describe_product() para
+Clases concretas Book, Electronic, y Clothing que heredan de Product y sobrescriben el método describe_product() para
 incluir detalles específicos de cada tipo de producto, como autor y ISBN para libros, marca y modelo para electrónicos,
 y talla y color para ropa.
-- Un atributo price con su respectivo getter y setter en la clase Product para obtener y establecer el precio del producto,
+Un atributo price con su respectivo getter y setter en la clase Product para obtener y establecer el precio del producto,
 con una validación que impide precios negativos.
-- Una clase Order que permite agregar productos de cualquier tipo a un pedido y calcular el precio total del pedido.
+Una clase Order que permite agregar productos de cualquier tipo a un pedido y calcular el precio total del pedido.
 
 Ejemplo:
     order = Order()
@@ -33,8 +33,8 @@ from typing import List
 
 class Product(ABC):
     def __init__(self, name: str, price: float) -> None:
-        self._name = 
-        self._price = 
+        self._name = name
+        self._price = price
 
     @abstractmethod
     def describe_product(self) -> str:
@@ -43,20 +43,21 @@ class Product(ABC):
     @property
     def price(self) -> float:
         """Getter for price."""
-        return
+        return self._price
 
     @price.setter
     def price(self, value: float) -> None:
         """Setter for price, ensures the price is not negative."""
-        # Write here your code
-        pass
+        if value < 0:
+            raise ValueError("Price cannot be negative.")
+        self._price = value
 
 
 class Book(Product):
     def __init__(self, name: str, price: float, author: str, isbn: str) -> None:
         super().__init__(name, price)
-        self.author = 
-        self.isbn = 
+        self.author = author
+        self.isbn = isbn
 
     def describe_product(self) -> str:
         return f"Book: {self._name}, Author: {self.author}, ISBN: {self.isbn}, Price: ${self.price}"
@@ -65,8 +66,8 @@ class Book(Product):
 class Electronic(Product):
     def __init__(self, name: str, price: float, brand: str, model: str) -> None:
         super().__init__(name, price)
-        self.brand = 
-        self.model = 
+        self.brand = brand
+        self.model = model
 
     def describe_product(self) -> str:
         return f"Electronic: {self._name}, Brand: {self.brand}, Model: {self.model}, Price: ${self.price}"
@@ -74,8 +75,8 @@ class Electronic(Product):
 class Clothing(Product):
     def __init__(self, name: str, price: float, size: str, color: str) -> None:
         super().__init__(name, price)
-        self.size = 
-        self.color = 
+        self.size = size
+        self.color = color
 
     def describe_product(self) -> str:
         return f"Clothing: {self._name}, Size: {self.size}, Color: {self.color}, Price: ${self.price}"
@@ -83,17 +84,16 @@ class Clothing(Product):
 
 class Order:
     def __init__(self) -> None:
-        self.products: List[Product] = 
+        self.products: List[Product] = []
 
     def add_product(self, product: Product) -> None:
         """Adds a product to the order."""
-        # Write here your code
-        pass
-    
+        self.products.append(product)
+
     def calculate_total(self) -> float:
         """Calculates the total price of all products in the order."""
-        # Write here your code
-        pass
+        return sum(product.price for product in self.products)
+
 
 # Para probar el código, descomenta las siguientes líneas
 # if __name__ == "__main__":
